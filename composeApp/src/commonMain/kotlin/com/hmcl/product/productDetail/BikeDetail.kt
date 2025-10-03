@@ -38,6 +38,8 @@ import com.hmcl.product.components.textviews.StyleTransTitle22Bold
 import com.hmcl.product.components.textviews.TextView
 import com.hmcl.product.components.extensions.commonShadow
 import com.hmcl.product.app.theme.AppColor
+import com.hmcl.product.components.animation.AnimatedComponent
+import com.hmcl.product.components.animation.Direction
 import com.hmcl.product.shared.getPlatformType
 import com.hmcl.product.util.Constants
 import productpage.composeapp.generated.resources.Res
@@ -85,16 +87,17 @@ fun BikeDetail(
                     Modifier
                 }
             )
-
-    CardViewWithBorder(
-        modifier = baseModifier,
-        backgroundColor = bgColor,
-        borderColor = AppColor.dividerColor,
-        fullSize = false,
-        elevation = elevation,
-        borderGradient = if (isBikePremium.value) bikeDetailCardBg else null
-    ) {
-        BikeDetailContent(isBikePremium)
+    AnimatedComponent(Direction.BOTTOM_TO_TOP) { offset ->
+        CardViewWithBorder(
+            modifier = baseModifier.then(Direction.BOTTOM_TO_TOP.modifier(offset)),
+            backgroundColor = bgColor,
+            borderColor = AppColor.dividerColor,
+            fullSize = false,
+            elevation = elevation,
+            borderGradient = if (isBikePremium.value) bikeDetailCardBg else null
+        ) {
+            BikeDetailContent(isBikePremium)
+        }
     }
 }
 

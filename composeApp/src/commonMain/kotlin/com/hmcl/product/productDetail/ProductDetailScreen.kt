@@ -24,20 +24,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.dp
-import com.hmcl.product.components.toolbar.SliderToolbar
+import com.hmcl.product.components.animation.AnimatedComponent
+import com.hmcl.product.components.animation.Direction
 import com.hmcl.product.components.imageviews.ImageView
 import com.hmcl.product.app.theme.AppColor
-import com.hmcl.product.app.theme.AppColor.requestRaisedGradient
-import com.hmcl.product.components.textviews.StyleBody12Regular
-import com.hmcl.product.shared.getPlatformType
-import com.hmcl.product.util.Constants
 import productpage.composeapp.generated.resources.Res
 import productpage.composeapp.generated.resources.maverick_bike_bg_image
 import productpage.composeapp.generated.resources.product_bike_image
@@ -49,7 +43,7 @@ fun ProductDetailScreen(
 ) {
     val scrollState = rememberScrollState()
     var bikeDetailVisible by remember { mutableStateOf(true) }
-    val isBikePremium = remember { mutableStateOf(true) }
+    val isBikePremium = remember { mutableStateOf(false) }
 
     Box(
         modifier =
@@ -99,17 +93,20 @@ fun ProductDetailScreen(
 
 @Composable
 fun ProductImage(isBikePremium: Boolean) {
-    ImageView(
-        imageRes = if (isBikePremium) Res.drawable.maverick_bike_bg_image else Res.drawable.product_bike_image,
-        contentScale = ContentScale.Crop,
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .clip(
-                    RoundedCornerShape(
-                        bottomStart = if (isBikePremium) 0.dp else 16.dp,
-                        bottomEnd = if (isBikePremium) 0.dp else 16.dp
+    AnimatedComponent(Direction.TOP_TO_BOTTOM) { offset ->
+        ImageView(
+            imageRes = if (isBikePremium) Res.drawable.maverick_bike_bg_image else Res.drawable.product_bike_image,
+            contentScale = ContentScale.Crop,
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .clip(
+                        RoundedCornerShape(
+                            bottomStart = if (isBikePremium) 0.dp else 16.dp,
+                            bottomEnd = if (isBikePremium) 0.dp else 16.dp
+                        )
                     )
-                )
-    )
+                    .then(Direction.TOP_TO_BOTTOM.modifier(offset))
+        )
+    }
 }
